@@ -41,3 +41,5 @@ Depends:
     R (>= 3.5)
 LazyData: true
 VignetteBuilder: knitr
+URL: https://github.com/menonviveks/rainfitr
+BugReports: https://github.com/menonviveks/rainfitr/issues
