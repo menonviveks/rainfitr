@@ -1,0 +1,106 @@
+---
+title: "Introduction to rainfitr"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Introduction to rainfitr}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 7,
+  fig.height = 5
+)
+```
+
+```{r setup}
+library(rainfitr)
+```
+
+`rainfitr` fits probability distributions to rainfall observations for a
+calendar period. This vignette uses the simulated `weekly_rainfall` dataset.
+
+## Select observations
+
+The example fits distributions to rainfall in Bankura during week 31, pooled
+across all years.
+
+```{r data}
+x <- weekly_rainfall$rain_mm[
+  weekly_rainfall$district == "Bankura" &
+    weekly_rainfall$week == 31
+]
+
+head(x)
+```
+
+## Fit candidate distributions
+
+```{r fit}
+fit <- fit_distributions(
+  x,
+  distributions = c("gamma", "lnorm", "weibull", "gumbel")
+)
+
+fit
+```
+
+## Compare fits
+
+```{r gof}
+gof_table(fit)
+```
+
+The best-fitting distribution is selected using a composite ranking of the
+available metrics.
+
+```{r best}
+best_table(fit)
+```
+
+## Probability estimates
+
+The function below estimates the rainfall amount at a 90% non-exceedance
+probability. It also gives a bootstrap confidence interval.
+
+```{r probability}
+set.seed(1)
+
+rainfall_at_probability(
+  fit,
+  probs = c(0.50, 0.90, 0.95),
+  n_boot = 200
+)
+```
+
+## Probability plot
+
+```{r plot}
+set.seed(1)
+
+plot_probability_band(
+  fit,
+  probability_type = "non-exceedance",
+  n_boot = 200,
+  n_points = 51
+)
+```
+
+## Exceedance probabilities
+
+For exceedance probabilities, a probability of 0.05 corresponds to the rainfall
+amount exceeded with 5% probability.
+
+```{r exceedance}
+set.seed(1)
+
+rainfall_at_probability(
+  fit,
+  probs = 0.05,
+  probability_type = "exceedance",
+  n_boot = 200
+)
+```

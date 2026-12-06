@@ -1,0 +1,43 @@
+Package: rainfitr
+Title: Fit Probability Distributions to Rainfall Calendar Periods
+Version: 0.1.0
+Authors@R: person(
+    "Vivek", "Menon Sreekumar",
+    email = "viveks1998@gmail.com",
+    role = c("aut", "cre")
+    )
+Description: Fits univariate probability distributions to rainfall data
+    pooled across years for user-defined calendar periods, including weeks,
+    months, seasons, and dekads. Compares candidate distributions using
+    Kolmogorov-Smirnov, Anderson-Darling, Cramer-von Mises, AIC and BIC
+    statistics, identifies the best-fitting distribution, produces probability
+    plots with bootstrap confidence intervals, and estimates rainfall values
+    at specified non-exceedance probabilities.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Imports:
+    stats,
+    dplyr,
+    purrr,
+    ggplot2,
+    readr,
+    fitdistrplus,
+    rlang,
+    scales
+Suggests:
+    evd,
+    PearsonDS,
+    actuar,
+    ggamma,
+    gnorm,
+    glogis,
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2
+Depends:
+    R (>= 3.5)
+LazyData: true
+VignetteBuilder: knitr
