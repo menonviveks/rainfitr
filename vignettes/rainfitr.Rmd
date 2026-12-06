@@ -20,13 +20,25 @@ knitr::opts_chunk$set(
 library(rainfitr)
 ```
 
+# Introduction
+
 `rainfitr` fits probability distributions to rainfall observations for a
-calendar period. This vignette uses the simulated `weekly_rainfall` dataset.
+chosen calendar period. This vignette shows a complete workflow using the
+simulated `weekly_rainfall` dataset.
 
-## Select observations
+The workflow is:
 
-The example fits distributions to rainfall in Bankura during week 31, pooled
-across all years.
+1. Select rainfall observations for a calendar period.
+2. Fit several candidate distributions.
+3. Compare goodness of fit.
+4. Identify the best-fitting distribution.
+5. Estimate rainfall at selected probabilities.
+6. Visualise the fitted distribution and its uncertainty.
+
+# Select rainfall observations
+
+This example uses rainfall observations from Bankura during week 31, pooled
+across all available years.
 
 ```{r data}
 x <- weekly_rainfall$rain_mm[
@@ -37,7 +49,9 @@ x <- weekly_rainfall$rain_mm[
 head(x)
 ```
 
-## Fit candidate distributions
+# Fit candidate distributions
+
+Fit several distributions at once.
 
 ```{r fit}
 fit <- fit_distributions(
@@ -48,23 +62,28 @@ fit <- fit_distributions(
 fit
 ```
 
-## Compare fits
+# Compare goodness of fit
+
+`gof_table()` returns goodness-of-fit statistics and information criteria for
+every successfully fitted distribution.
 
 ```{r gof}
 gof_table(fit)
 ```
 
-The best-fitting distribution is selected using a composite ranking of the
-available metrics.
+# Identify the best fit
+
+`best_table()` identifies the best-fitting distribution using a composite
+ranking of the selected metrics.
 
 ```{r best}
 best_table(fit)
 ```
 
-## Probability estimates
+# Estimate rainfall probabilities
 
-The function below estimates the rainfall amount at a 90% non-exceedance
-probability. It also gives a bootstrap confidence interval.
+Estimate the rainfall amount at a 90% non-exceedance probability, with a
+bootstrap confidence interval.
 
 ```{r probability}
 set.seed(1)
@@ -76,9 +95,28 @@ rainfall_at_probability(
 )
 ```
 
-## Probability plot
+# Exceedance probabilities
 
-```{r plot}
+For exceedance probabilities, a probability of 0.05 corresponds to the
+rainfall amount exceeded with 5% probability.
+
+```{r exceedance}
+set.seed(1)
+
+rainfall_at_probability(
+  fit,
+  probs = 0.05,
+  probability_type = "exceedance",
+  n_boot = 200
+)
+```
+
+# Probability plot
+
+`plot_probability_band()` shows observed rainfall, the fitted distribution
+curve, and a shaded bootstrap confidence band.
+
+```{r band-plot}
 set.seed(1)
 
 plot_probability_band(
@@ -89,18 +127,18 @@ plot_probability_band(
 )
 ```
 
-## Exceedance probabilities
+# Probability points plot
 
-For exceedance probabilities, a probability of 0.05 corresponds to the rainfall
-amount exceeded with 5% probability.
+`plot_probability_points()` shows rainfall estimates at selected probabilities,
+with vertical bootstrap confidence intervals.
 
-```{r exceedance}
+```{r points-plot}
 set.seed(1)
 
-rainfall_at_probability(
+plot_probability_points(
   fit,
-  probs = 0.05,
-  probability_type = "exceedance",
+  probs = c(0.50, 0.75, 0.90, 0.95),
+  probability_type = "non-exceedance",
   n_boot = 200
 )
 ```
