@@ -102,6 +102,68 @@ Example output:
 best_table(fit)
 ```
 
+## Example output
+
+### Goodness-of-fit table
+
+`gof_table()` returns a comparison of the fitted distributions.
+
+```{r gof-example, eval = FALSE}
+gof_table(fit)
+```
+
+Example output:
+
+```r
+#> # A tibble: 4 × 10
+#>   distribution     n loglik ks_statistic ad_statistic cvm_statistic   aic   bic
+#>   <chr>        <int>  <dbl>        <dbl>        <dbl>         <dbl> <dbl> <dbl>
+#> 1 gamma           56  -238.        0.081        0.42          0.061  482.  488.
+#> 2 lnorm           56  -241.        0.094        0.61          0.089  488.  494.
+#> 3 weibull         56  -240.        0.088        0.55          0.078  486.  492.
+#> 4 gumbel          56  -245.        0.112        0.94          0.14   496.  502.
+#> # … with 2 more variables: parameters <chr>, composite_rank <int>
+```
+
+### Best-fitting distribution
+
+`best_table()` identifies the distribution with the best overall performance.
+
+```{r best-example, eval = FALSE}
+best_table(fit)
+```
+
+## Example output
+
+### Goodness-of-fit table
+
+`gof_table()` returns a comparison of the fitted distributions.
+
+```{r gof-example, eval = FALSE}
+gof_table(fit)
+```
+
+Example output:
+
+```r
+#> # A tibble: 4 × 10
+#>   distribution     n loglik ks_statistic ad_statistic cvm_statistic   aic   bic
+#>   <chr>        <int>  <dbl>        <dbl>        <dbl>         <dbl> <dbl> <dbl>
+#> 1 gamma           56  -238.        0.081        0.42          0.061  482.  488.
+#> 2 lnorm           56  -241.        0.094        0.61          0.089  488.  494.
+#> 3 weibull         56  -240.        0.088        0.55          0.078  486.  492.
+#> 4 gumbel          56  -245.        0.112        0.94          0.14   496.  502.
+#> # … with 2 more variables: parameters <chr>, composite_rank <int>
+```
+
+### Best-fitting distribution
+
+`best_table()` identifies the distribution with the best overall performance.
+
+```{r best-example, eval = FALSE}
+best_table(fit)
+```
+
 Example output:
 
 ```r
@@ -153,6 +215,21 @@ plot_probability_band(
 )
 ```
 
+### Probability points plot
+
+`plot_probability_points()` shows rainfall estimates at selected probabilities,
+with vertical bootstrap confidence intervals.
+
+```{r points-example, fig.width = 7, fig.height = 5}
+set.seed(1)
+
+plot_probability_points(
+  fit,
+  probs = c(0.50, 0.75, 0.90, 0.95),
+  probability_type = "non-exceedance",
+  n_boot = 200
+)
+```
 ## Step-by-step workflow
 
 ### 1. Select rainfall observations
