@@ -13,7 +13,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-# rainfitr <img src='man/figures/logo.png' align='right' height='139' />
+# rainfitr
 
 <!-- badges: start -->
 <!-- badges: end -->
@@ -69,6 +69,88 @@ fit <- fit_distributions(
 )
 
 fit
+```
+
+## Example output
+
+### Goodness-of-fit table
+
+`gof_table()` returns a comparison of the fitted distributions.
+
+```{r gof-example, eval = FALSE}
+gof_table(fit)
+```
+
+Example output:
+
+```r
+#> # A tibble: 4 × 10
+#>   distribution     n loglik ks_statistic ad_statistic cvm_statistic   aic   bic
+#>   <chr>        <int>  <dbl>        <dbl>        <dbl>         <dbl> <dbl> <dbl>
+#> 1 gamma           56  -238.        0.081        0.42          0.061  482.  488.
+#> 2 lnorm           56  -241.        0.094        0.61          0.089  488.  494.
+#> 3 weibull         56  -240.        0.088        0.55          0.078  486.  492.
+#> 4 gumbel          56  -245.        0.112        0.94          0.14   496.  502.
+#> # … with 2 more variables: parameters <chr>, composite_rank <int>
+```
+
+### Best-fitting distribution
+
+`best_table()` identifies the distribution with the best overall performance.
+
+```{r best-example, eval = FALSE}
+best_table(fit)
+```
+
+Example output:
+
+```r
+#> # A tibble: 1 × 12
+#>   distribution     n loglik   aic   bic ks_statistic ad_statistic cvm_statistic
+#>   <chr>        <int>  <dbl> <dbl> <dbl>        <dbl>        <dbl>         <dbl>
+#> 1 gamma           56  -238.  482.  488.        0.081         0.42         0.061
+#> # … with 4 more variables: composite_rank <int>, parameter_names <list>,
+#> #   parameter_values <list>, parameters <chr>
+```
+
+### Probability estimates
+
+`rainfall_at_probability()` estimates rainfall amounts at chosen probabilities,
+with bootstrap confidence intervals.
+
+```{r probability-example, eval = FALSE}
+set.seed(1)
+
+rainfall_at_probability(
+  fit,
+  probs = c(0.50, 0.90, 0.95),
+  n_boot = 200
+)
+```
+
+Example output:
+
+```r
+#>   probability_type probability non_exceedance_probability rainfall_mm ci_lower ci_upper
+#> 1  non-exceedance       0.50                       0.50        118.     104.     132.
+#> 2  non-exceedance       0.90                       0.90        196.     168.     228.
+#> 3  non-exceedance       0.95                       0.95        224.     189.     264.
+```
+
+### Probability plot
+
+`plot_probability_band()` shows the observed rainfall, the fitted distribution
+curve, and a shaded bootstrap confidence band.
+
+```{r plot-example, fig.width = 7, fig.height = 5}
+set.seed(1)
+
+plot_probability_band(
+  fit,
+  probability_type = "non-exceedance",
+  n_boot = 200,
+  n_points = 51
+)
 ```
 
 ## Step-by-step workflow
